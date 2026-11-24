@@ -5,19 +5,23 @@ import model.Pet;
 public class Main {
 
     public static void main(String[] args) {
-        Pet pet = new Pet();
 
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Digite uma opção: ");
-        System.out.println("1 - Cadastrar Pet ");
-        System.out.println("2 - Listar pets ");
-        System.out.println("3 - Sair ");
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+    Scanner scanner = new Scanner(System.in);
+    
+    
+    while (opcao != 3) {
+     System.out.println("Digite uma opção: ");
+     System.out.println("1 - Cadastrar Pet ");
+     System.out.println("2 - Listar pets ");
+     System.out.println("3 - Sair ");
+     int opcao = scanner.nextInt();
+     scanner.nextLine();
 
         switch (opcao) {
             case 1:
+                
+                Pet pet = new Pet();
+
                 System.out.println("--- CADASTRO DO PET --- ");
                 System.out.println("Digite o nome do seu pet: ");
                 pet.setNome (scanner.nextLine());
@@ -41,10 +45,10 @@ public class Main {
                 System.out.println("Você saiu da página. ");
 
                 break;
-            // Você pode adicionar quantos cases precisar...
+            
             default:
                 System.out.println("Digite uma opção valida!");
                 break;
         }
     }
-}
+}}

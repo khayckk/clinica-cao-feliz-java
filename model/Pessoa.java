@@ -1,10 +1,9 @@
+package model;
+
 public class Pessoa {
     private int id;
     private String nome;
     private String telefone;
-
-    public Pessoa() {
-    }
 
     public Pessoa(int id, String nome, String telefone) {
         this.id = id;

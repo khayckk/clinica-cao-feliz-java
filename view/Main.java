@@ -1,54 +1,81 @@
 package view;
+
+import dao.PetDAO;
+import java.util.List;
 import java.util.Scanner;
 import model.Pet;
 
 public class Main {
-
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        PetDAO petDAO = new PetDAO();
+        int opcao = 0;
 
-    Scanner scanner = new Scanner(System.in);
-    
-    
-    while (opcao != 3) {
-     System.out.println("Digite uma opção: ");
-     System.out.println("1 - Cadastrar Pet ");
-     System.out.println("2 - Listar pets ");
-     System.out.println("3 - Sair ");
-     int opcao = scanner.nextInt();
-     scanner.nextLine();
+        while (opcao != 3) {
+            System.out.println("\n=== SISTEMA DA CLÍNICA VETERINÁRIA ===");
+            System.out.println("1 - Cadastrar Novo Pet");
+            System.out.println("2 - Listar Pets");
+            System.out.println("3 - Sair");
+            System.out.print("Escolha uma opção: ");
 
-        switch (opcao) {
-            case 1:
-                
-                Pet pet = new Pet();
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+                scanner.nextLine();
+            } else {
+                System.out.println("Digite apenas números!");
+                scanner.nextLine();
+                continue;
+            }
 
-                System.out.println("--- CADASTRO DO PET --- ");
-                System.out.println("Digite o nome do seu pet: ");
-                pet.setNome (scanner.nextLine());
-                System.out.println("Digite a idade do seu pet: ");
-                pet.setIdade(scanner.nextInt());
-                System.out.println("Digite a especie do seu pet: ");
-                pet.setEspecie(scanner.nextLine());
-                System.out.println("Digite a raça do seu pet: ");
-                pet.setRaca(scanner.nextLine());
+            switch (opcao) {
+                case 1:
+                    try {
+                        Pet pet = new Pet();
 
-                petDAO.salvar(pet);
+                        System.out.print("Nome do Pet: ");
+                        pet.setNome(scanner.nextLine());
 
-                break;
+                        System.out.print("Espécie: ");
+                        pet.setEspecie(scanner.nextLine());
 
-            case 2:
-                System.out.println("--- LISTA DE PETS ---");
+                        System.out.print("Idade: ");
+                        pet.setIdade(Integer.parseInt(scanner.nextLine()));
 
-                break;
+                        System.out.print("ID do Tutor (digite 1 para o Tutor Padrão): ");
+                        pet.setIdTutor(Integer.parseInt(scanner.nextLine()));
 
-            case 3:
-                System.out.println("Você saiu da página. ");
+                        petDAO.salvar(pet);
+                    } catch (NumberFormatException e) {
+                        System.out.println("Erro: Idade e ID do Tutor devem ser números inteiros. Tente novamente.");
+                    }
+                    break;
 
-                break;
-            
-            default:
-                System.out.println("Digite uma opção valida!");
-                break;
+                case 2:
+                    System.out.println("\n--- Lista de Pets Cadastrados ---");
+                    List<Pet> lista = petDAO.listarTodos();
+
+                    if (lista.isEmpty()) {
+                        System.out.println("Nenhum pet cadastrado.");
+                    } else {
+                        for (Pet p : lista) {
+                            System.out.println("ID: " + p.getId()
+                                    + " | Nome: " + p.getNome()
+                                    + " | Espécie: " + p.getEspecie()
+                                    + " | Idade: " + p.getIdade() + " anos"
+                                    + " | ID Tutor: " + p.getIdTutor());
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Saindo do sistema...");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
         }
+
+        scanner.close();
     }
-}}
+}

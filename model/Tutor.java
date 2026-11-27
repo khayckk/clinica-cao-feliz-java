@@ -1,3 +1,5 @@
+package model;
+
 public class Tutor extends Pessoa {
     private String endereco;
 

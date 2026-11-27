@@ -1,59 +1,52 @@
-CREATE SCHEMA IF NOT EXISTS `clinica_cao_feliz` DEFAULT CHARACTER SET utf8mb4;
-USE `clinica_cao_feliz`;
+CREATE DATABASE IF NOT EXISTS mydb DEFAULT CHARACTER SET utf8mb4;
+USE mydb;
 
--- -----------------------------------------------------
--- Table `Pessoa` (Superclasse)
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `Pessoa` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `nome` VARCHAR(100) NOT NULL,
-  `telefone` VARCHAR(20) NULL,
-  PRIMARY KEY (`id`)
+CREATE TABLE IF NOT EXISTS tb_tutor (
+  id_tutor INT NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  endereco VARCHAR(150) NOT NULL,
+  telefone VARCHAR(15) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id_tutor)
 ) ENGINE = InnoDB;
 
--- -----------------------------------------------------
--- Table `Tutor` (Subclasse de Pessoa)
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `Tutor` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `endereco` VARCHAR(150) NULL,
-  `pessoa_id` INT NOT NULL,
-  PRIMARY KEY (`id`),
-  CONSTRAINT `fk_Tutor_Pessoa`
-    FOREIGN KEY (`pessoa_id`)
-    REFERENCES `Pessoa` (`id`)
-    ON DELETE CASCADE
-    ON UPDATE CASCADE
+CREATE TABLE IF NOT EXISTS tb_veterinario (
+  id_veterinario INT NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  crmv VARCHAR(20) NOT NULL,
+  especialidade VARCHAR(60) NOT NULL,
+  telefone VARCHAR(15) NOT NULL,
+  PRIMARY KEY (id_veterinario)
 ) ENGINE = InnoDB;
 
--- -----------------------------------------------------
--- Table `Veterinario` (Subclasse de Pessoa)
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `Veterinario` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `crmv` VARCHAR(30) NOT NULL,
-  `pessoa_id` INT NOT NULL,
-  PRIMARY KEY (`id`),
-  CONSTRAINT `fk_Veterinario_Pessoa`
-    FOREIGN KEY (`pessoa_id`)
-    REFERENCES `Pessoa` (`id`)
-    ON DELETE CASCADE
-    ON UPDATE CASCADE
+CREATE TABLE IF NOT EXISTS tb_pet (
+  id_pet INT NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(60) NOT NULL,
+  especie VARCHAR(45) NOT NULL,
+  raca VARCHAR(45) DEFAULT 'SRD',
+  idade INT NOT NULL,
+  id_tutor INT NOT NULL,
+  PRIMARY KEY (id_pet),
+  CONSTRAINT fk_pet_tutor
+    FOREIGN KEY (id_tutor)
+    REFERENCES tb_tutor (id_tutor)
 ) ENGINE = InnoDB;
 
--- -----------------------------------------------------
--- Table `Pet` (Classe Associada)
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `Pet` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `nome` VARCHAR(60) NOT NULL,
-  `especie` VARCHAR(45) NOT NULL,
-  `idade` INT NULL,
-  `tutor_id` INT NULL,
-  PRIMARY KEY (`id`),
-  CONSTRAINT `fk_Pet_Tutor`
-    FOREIGN KEY (`tutor_id`)
-    REFERENCES `Tutor` (`id`)
-    ON DELETE SET NULL
-    ON UPDATE CASCADE
+CREATE TABLE IF NOT EXISTS tb_atendimento (
+  id_atendimento INT NOT NULL AUTO_INCREMENT,
+  data DATETIME NOT NULL,
+  descricao VARCHAR(255) NOT NULL,
+  id_veterinario INT NOT NULL,
+  id_pet INT NOT NULL,
+  PRIMARY KEY (id_atendimento),
+  CONSTRAINT fk_atendimento_veterinario
+    FOREIGN KEY (id_veterinario)
+    REFERENCES tb_veterinario (id_veterinario),
+  CONSTRAINT fk_atendimento_pet
+    FOREIGN KEY (id_pet)
+    REFERENCES tb_pet (id_pet)
 ) ENGINE = InnoDB;
+
+-- Tutor padrão para evitar erro de chave estrangeira ao cadastrar pets no Java
+INSERT INTO tb_tutor (nome, endereco, telefone, email)
+VALUES ('Tutor Balcão', 'Rua da Clínica, 10', '41999999999', 'contato@clinica.com');

@@ -1,3 +1,6 @@
+package dao;
+
+import factory.ConnectionFactory;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -5,26 +8,21 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import model.Pet;
-import factory.ConnectionFactory;
 
 public class PetDAO {
 
     // 1. CREATE (Inserir novo Pet no banco)
-    public void cadastrar(Pet pet) {
-        // O '?' funciona como um espaço reservado para evitar SQL Injection
-        String sql = "INSERT INTO pets (nome, especie, idade) VALUES (?, ?, ?)";
+    public void salvar(Pet pet) {
+        String sql = "INSERT INTO tb_pet (nome, especie, idade, id_tutor) VALUES (?, ?, ?, ?)";
 
-        // Abre a conexão e prepara o comando (fecha tudo sozinho ao final do bloco)
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // TODO 1: Substitua os '?' pelos dados do objeto 'pet' usando stmt.setString() e stmt.setInt()
-            // Dica: A contagem dos '?' começa sempre no número 1!
             stmt.setString(1, pet.getNome());
-            // stmt.setString(2, ...);
-            // stmt.setInt(3, ...);
+            stmt.setString(2, pet.getEspecie());
+            stmt.setInt(3, pet.getIdade());
+            stmt.setInt(4, pet.getIdTutor());
 
-            // executeUpdate() é usado para comandos que ALTERAM o banco (INSERT, UPDATE, DELETE)
             stmt.executeUpdate();
             System.out.println("Pet cadastrado com sucesso!");
 
@@ -35,23 +33,20 @@ public class PetDAO {
 
     // 2. READ (Listar todos os Pets do banco)
     public List<Pet> listarTodos() {
-        String sql = "SELECT * FROM pets";
+        String sql = "SELECT * FROM tb_pet";
         List<Pet> listaPets = new ArrayList<>();
 
-        // executeQuery() é usado APENAS para SELECT (ele retorna uma tabela de resultados)
         try (Connection conn = ConnectionFactory.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
 
-            // rs.next() pula para a próxima linha da tabela até acabar os registros
             while (rs.next()) {
                 Pet pet = new Pet();
-                
-                // TODO 2: Preencha o objeto 'pet' pegando os dados das colunas do banco (rs.getInt, rs.getString)
-                pet.setId(rs.getInt("id"));
-                // pet.setNome(rs.getString("..."));
-                // pet.setEspecie(...);
-                // pet.setIdade(...);
+                pet.setId(rs.getInt("id_pet"));
+                pet.setNome(rs.getString("nome"));
+                pet.setEspecie(rs.getString("especie"));
+                pet.setIdade(rs.getInt("idade"));
+                pet.setIdTutor(rs.getInt("id_tutor"));
 
                 listaPets.add(pet);
             }
@@ -61,44 +56,5 @@ public class PetDAO {
         }
 
         return listaPets;
-    }
-
-    // 3. UPDATE (Atualizar dados de um Pet existente)
-    public void atualizar(Pet pet) {
-        // CUIDADO: Nunca esqueça o WHERE id = ? no UPDATE!
-        String sql = "UPDATE pets SET nome = ?, especie = ?, idade = ? WHERE id = ?";
-
-        try (Connection conn = ConnectionFactory.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            // TODO 3: Preencha os 4 parâmetros (os 3 primeiros são os novos dados, o 4º é o ID do WHERE)
-            // stmt.setString(1, ...);
-            // ...
-            // stmt.setInt(4, pet.getId());
-
-            stmt.executeUpdate();
-            System.out.println("Pet atualizado com sucesso!");
-
-        } catch (SQLException e) {
-            System.out.println("Erro ao atualizar pet: " + e.getMessage());
-        }
-    }
-
-    // 4. DELETE (Remover um Pet pelo ID)
-    public void excluir(int id) {
-        String sql = "DELETE FROM pets WHERE id = ?";
-
-        try (Connection conn = ConnectionFactory.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            // TODO 4: Passe o 'id' recebido no método para o único '?' da query
-            // stmt.setInt(1, ...);
-
-            stmt.executeUpdate();
-            System.out.println("Pet excluído com sucesso!");
-
-        } catch (SQLException e) {
-            System.out.println("Erro ao excluir pet: " + e.getMessage());
-        }
     }
 }

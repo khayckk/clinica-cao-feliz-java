@@ -1,9 +1,9 @@
-package src.view;
+package view;
 
+import dao.PetDAO;
 import java.util.List;
 import java.util.Scanner;
-import src.model.Pet;
-import src.dao.PetDAO;
+import model.Pet;
 
 public class Main {
     public static void main(String[] args) {

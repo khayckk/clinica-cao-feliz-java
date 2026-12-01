@@ -1,4 +1,4 @@
-package dao;
+package src.dao;
 
 import factory.ConnectionFactory;
 import java.sql.Connection;

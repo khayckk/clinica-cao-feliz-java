@@ -47,6 +47,12 @@ CREATE TABLE IF NOT EXISTS tb_atendimento (
     REFERENCES tb_pet (id_pet)
 ) ENGINE = InnoDB;
 
--- Tutor padrão para evitar erro de chave estrangeira ao cadastrar pets no Java
-INSERT INTO tb_tutor (nome, endereco, telefone, email)
-VALUES ('Tutor Balcão', 'Rua da Clínica, 10', '41999999999', 'contato@clinica.com');
+-- Tutor padrão para evitar erro de chave estrangeira ao cadastrar pets no Java.
+-- O ID é fixo e o INSERT é idempotente: pode rodar o script várias vezes sem duplicar o tutor.
+INSERT INTO tb_tutor (id_tutor, nome, endereco, telefone, email)
+VALUES (1, 'Tutor Balcão', 'Rua da Clínica, 10', '41999999999', 'contato@clinica.com')
+ON DUPLICATE KEY UPDATE
+  nome = VALUES(nome),
+  endereco = VALUES(endereco),
+  telefone = VALUES(telefone),
+  email = VALUES(email);

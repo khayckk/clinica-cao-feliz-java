@@ -1,0 +1,7 @@
+# Copie este arquivo para db.properties e ajuste as credenciais.
+# O arquivo db.properties nao vai para o git (.gitignore).
+# Tambem e possivel usar as variaveis de ambiente DB_URL, DB_USER e DB_PASSWORD.
+
+db.url=jdbc:mysql://localhost:3306/mydb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8
+db.user=root
+db.password=

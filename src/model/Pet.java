@@ -4,6 +4,7 @@ public class Pet {
     private int id;
     private String nome;
     private String especie;
+    private String raca;
     private int idade;
     private int idTutor;
 
@@ -29,6 +30,14 @@ public class Pet {
 
     public void setEspecie(String especie) {
         this.especie = especie;
+    }
+
+    public String getRaca() {
+        return raca;
+    }
+
+    public void setRaca(String raca) {
+        this.raca = raca;
     }
 
     public int getIdade() {
